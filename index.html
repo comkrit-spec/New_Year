@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEW YEAR PARTY 2027 – Sweet Dreams | ลงทะเบียน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1340; --muted:#4f4478; --card:#ffffff;
+  --pink:#ff8fc7; --purple:#9b7bff; --indigo:#4b4fb8; --night:#241b5a;
+  --ok:#2e9e6b; --err:#d6336c; --line:#e3d9ff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-size:17px;margin:0;font-family:'Prompt',system-ui,sans-serif;color:var(--ink);line-height:1.6;min-height:100vh;
+  background:linear-gradient(180deg,#2b2063 0,#5a46b5 210px,#b79cf0 420px,#f6c9ea 760px,#ffe6f3 100%) fixed;}
+.sky{position:absolute;inset:0 0 auto 0;height:520px;overflow:hidden;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.8;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.moon{position:absolute;top:26px;right:22px;width:64px;height:64px;border-radius:50%;
+  box-shadow:inset -18px 6px 0 0 #fff4c2;filter:drop-shadow(0 0 14px #fff1a8)}
+.wrap{position:relative;max-width:640px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-inset-bottom))}
+header{text-align:center;color:#fff;padding:34px 8px 22px}
+header .tag{letter-spacing:.3em;font-size:.8rem;opacity:.9}
+header h1{margin:6px 0 2px;font-size:2rem;line-height:1.15;font-weight:700;text-shadow:0 2px 18px rgba(255,143,199,.7)}
+header h2{margin:0;font-weight:500;font-size:1.15rem;color:#ffd6ef}
+header p{margin:12px 0 0;font-size:.95rem}
+.card{background:var(--card);border:1px solid #fff;
+  border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(75,60,160,.18)}
+.card h3{margin:0 0 12px;font-size:1.15rem;color:#2b1d6b;display:flex;gap:8px;align-items:center}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:7px 0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:#3d2f99;color:#fff;border-radius:999px;padding:5px 16px;font-size:.95rem;font-weight:600}
+.shift{border-radius:14px;padding:12px 14px;margin:8px 0;background:#f4efff;border:1px solid var(--line)}
+.shift b.money{color:#1f1a6b;background:#ffe27a;padding:1px 8px;border-radius:6px;white-space:nowrap;font-weight:700}
+.card li b{color:#a0114f;font-weight:700}
+.warn li b{color:var(--err)}
+.warn{background:#fff5f9;border-color:#ffc2dc}
+.warn h3{color:var(--err)}
+.note-small{font-size:.92rem;color:var(--muted)}
+label.lbl{display:block;font-weight:600;color:#2b1d6b;margin:18px 0 6px}
+.req{color:var(--err)}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;
+  border:1.5px solid #b3a6e6;background:#fff;color:var(--ink);outline:none;transition:.15s}
+::placeholder{color:#8a80b0;opacity:1}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(155,123,255,.22)}
+.invalid{border-color:var(--err)!important}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.card h3 .ic{width:1.35em;height:1.35em;color:var(--purple)}
+.warn h3 .ic{color:var(--err)}
+.shift{display:flex;gap:10px;align-items:flex-start}
+.shift .ic{width:1.4em;height:1.4em;margin-top:2px;color:var(--indigo)}
+.meta{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:12px;font-size:.95rem}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.opt span{display:flex;align-items:center;justify-content:center;gap:7px}
+.cta{margin-top:18px}
+.back{background:none;border:0;color:#fff;font:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:4px 0;margin-bottom:6px}
+.link{background:none;border:0;color:var(--indigo);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.btn .ic{margin-right:6px}
+.err{color:var(--err);font-size:.83rem;margin-top:3px;display:none}
+.err.show{display:block}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:block;text-align:center;padding:13px 6px;font-size:.95rem;white-space:nowrap;border-radius:14px;border:1.5px solid #b3a6e6;background:#fff;font-weight:500;transition:.15s}
+.opt input:checked+span{background:#3d2f99;color:#fff;border-color:#3d2f99;box-shadow:0 6px 16px rgba(61,47,153,.35)}
+.opt input:focus-visible+span{outline:3px solid rgba(155,123,255,.5)}
+.hidden{display:none!important}
+.member{background:#faf7ff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;position:relative}
+.member .row{display:grid;grid-template-columns:1fr;gap:8px}
+.member .head{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.9rem;color:var(--indigo);margin-bottom:6px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-add{width:100%;background:#fff;border:2px dashed var(--purple);color:var(--indigo)}
+.btn-add:disabled{opacity:.45;cursor:not-allowed}
+.btn-del{background:#ffe3ee;color:var(--err);padding:5px 12px;font-size:.85rem;border-radius:10px}
+.btn-main{width:100%;font-size:1.1rem;padding:15px;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--purple) 50%,var(--pink));box-shadow:0 10px 24px rgba(120,90,220,.4)}
+.btn-main:disabled{opacity:.6;cursor:wait}
+.total{margin-top:14px;padding:14px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#ece4ff,#ffe3f3);font-weight:500}
+.total .tn{margin-top:2px;font-size:1.1rem}.total b{font-size:2.2rem;color:#3d2f99;line-height:1.2;margin-right:6px}
+.accept{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px;border-radius:14px;background:#fff;border:1.5px solid var(--line)}
+.accept input{width:22px;height:22px;margin-top:3px;accent-color:var(--purple);flex:none}
+.banner{margin-top:12px;padding:12px;border-radius:12px;font-size:.92rem;display:none}
+.banner.show{display:block}
+.banner.info{background:#ede7ff;color:var(--indigo)}
+.banner.bad{background:#ffe3ee;color:var(--err)}
+footer{text-align:center;margin-top:22px;font-size:.9rem;color:#3a2d6b;font-weight:500}
+footer button{background:none;border:0;color:var(--indigo);text-decoration:underline;cursor:pointer;font:inherit}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(36,27,90,.65);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.modal .box{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:600px){.modal{align-items:center;padding:16px}.modal .box{border-radius:24px}.member .row{grid-template-columns:1fr 170px}}
+.ok-ico{width:60px;height:60px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,#59d6a0,var(--ok));color:#fff;font-size:34px;display:grid;place-items:center}
+.modal h2{text-align:center;margin:0 0 4px}
+.sum{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+.sum td{padding:7px 4px;border-bottom:1px solid #eee;vertical-align:top}
+.sum td:first-child{color:var(--muted);width:38%}
+.shot{background:#fff7d6;border-radius:12px;padding:10px;font-size:.88rem;text-align:center;margin:10px 0}
+pre.code{background:#1e1b3a;color:#e7e2ff;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;overflow:auto;max-height:50vh;white-space:pre;tab-size:2}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:999px;z-index:99;font-size:.9rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9.5A3 3 0 0 0 12 8c-1.7 0-3 .9-3 2.2s1.3 2 3 2.3 3 1 3 2.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</svg>
+<div class="sky" id="sky"><div class="moon"></div></div>
+
+<div class="wrap">
+  <header>
+    <div class="tag">COMPANY EVENT</div>
+    <h1>NEW YEAR PARTY 2027</h1>
+    <h2>Theme : SWEET DREAMS</h2>
+    <div class="meta"><span><svg class="ic"><use href="#i-cal"/></svg> วันเสาร์ที่ 19 ธันวาคม 2027 · 17.00 – 22.00 น.</span><span><svg class="ic"><use href="#i-pin"/></svg> บริษัท เอเชียไฮโดรเซอร์วิสแอนด์พาร์ท จำกัด</span></div>
+  </header>
+
+<div id="pgInfo">
+  <section class="card">
+    <h3><svg class="ic"><use href="#i-users"/></svg> เงื่อนไขการนำครอบครัวมาร่วมงาน</h3>
+    <div class="chips"><span class="chip">สามี</span><span class="chip">ภรรยา</span><span class="chip">บุตร</span></div>
+    <ul>
+      <li>กรณีพนักงาน<b>โสด</b> พา <b>บิดา</b> หรือ <b>มารดา</b> ได้</li>
+      <li>ขอสงวนสิทธิ์ไม่นำบุคคลอื่นที่ไม่เกี่ยวข้องไปร่วมงาน</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3><svg class="ic"><use href="#i-coin"/></svg> เงินสนับสนุนพนักงานที่ต้องเข้าปฏิบัติหน้างาน (19 ธ.ค. 2027)</h3>
+    <div class="shift"><svg class="ic"><use href="#i-sun"/></svg><div><b>กะเช้า</b> ได้รับ Incentive คนละ <b class="money">500 บาท</b> และช่วงเย็นร่วมงานได้</div></div>
+    <div class="shift"><svg class="ic"><use href="#i-moon"/></svg><div><b>กะดึก</b> ได้รับ Incentive <b class="money">500 บาท</b> + ค่าอาหาร <b class="money">300 บาท</b> รวม <b class="money">800 บาท</b></div></div>
+  </section>
+
+  <section class="card warn">
+    <h3><svg class="ic"><use href="#i-alert"/></svg> กฎระเบียบทางวินัย</h3>
+    <ul>
+      <li>หากมีชื่อเข้าปฏิบัติหน้างานแต่ไม่มา ถือว่า<b>ละทิ้งหน้าที่งาน</b> ได้รับบทลงโทษทางวินัยทันที (ยกเว้นเจ็บป่วยโดยมีใบรับรองแพทย์ หรือมีเหตุผลอันสมควร)</li>
+      <li>หากเกิดเหตุทะเลาะวิวาท <b>เลิกจ้างทันทีโดยไม่จ่ายค่าชดเชยใดๆ ทั้งสิ้น</b></li>
+    </ul>
+  </section>
+
+  <div class="cta"><button type="button" class="btn btn-main" id="goForm">ลงทะเบียนเข้าร่วมงาน <svg class="ic"><use href="#i-next"/></svg></button></div>
+</div>
+
+<div id="pgForm" class="hidden">
+  <button type="button" class="back" id="goInfo"><svg class="ic"><use href="#i-back"/></svg> กลับไปอ่านเงื่อนไข</button>
+  <form class="card" id="form" novalidate autocomplete="off">
+    <h3><svg class="ic"><use href="#i-edit"/></svg> แบบฟอร์มลงทะเบียน</h3>
+
+    <label class="lbl" for="empId">รหัสพนักงาน <span class="req">*</span></label>
+    <input type="text" id="empId" inputmode="text" maxlength="30" placeholder="เช่น AH001">
+    <div class="err" id="e-empId"></div>
+
+    <label class="lbl" for="name">ชื่อ - นามสกุล พนักงาน <span class="req">*</span></label>
+    <input type="text" id="name" maxlength="100" placeholder="ชื่อ นามสกุล">
+    <div class="err" id="e-name"></div>
+
+    <label class="lbl" for="dept">แผนก / ฝ่าย <span class="req">*</span></label>
+    <input type="text" id="dept" maxlength="100" placeholder="พิมพ์ระบุแผนก / ฝ่าย">
+    <div class="err" id="e-dept"></div>
+
+    <label class="lbl">ความประสงค์เข้าร่วมงาน <span class="req">*</span></label>
+    <div class="choice">
+      <label class="opt"><input type="radio" name="attend" value="yes"><span><svg class="ic"><use href="#i-check"/></svg> ประสงค์เข้าร่วมงาน</span></label>
+      <label class="opt"><input type="radio" name="attend" value="no"><span><svg class="ic"><use href="#i-x"/></svg> ไม่ประสงค์เข้าร่วม</span></label>
+    </div>
+    <div class="err" id="e-attend"></div>
+
+    <div id="noBox" class="hidden">
+      <label class="lbl" for="note">หมายเหตุ <span class="req">*</span></label>
+      <textarea id="note" rows="3" maxlength="300" placeholder="โปรดระบุเหตุผลที่ไม่ประสงค์เข้าร่วม"></textarea>
+      <div class="err" id="e-note"></div>
+    </div>
+
+    <div id="yesBox" class="hidden">
+      <label class="lbl">สถานะของพนักงาน <span class="req">*</span></label>
+      <div class="choice">
+        <label class="opt"><input type="radio" name="mode" value="family"><span><svg class="ic"><use href="#i-users"/></svg> สมรส / มีบุตร</span></label>
+        <label class="opt"><input type="radio" name="mode" value="single"><span><svg class="ic"><use href="#i-user"/></svg> โสด</span></label>
+      </div>
+      <div class="err" id="e-mode"></div>
+
+      <div id="memBox" class="hidden">
+        <label class="lbl" id="memTitle">ผู้ติดตาม</label>
+        <div id="members"></div>
+        <button type="button" class="btn btn-add" id="addBtn"><svg class="ic"><use href="#i-plus"/></svg>เพิ่มผู้ติดตาม</button>
+        <div class="note-small" id="memHint" style="margin-top:6px"></div>
+        <div class="err" id="e-members"></div>
+      </div>
+
+      <div class="total">จำนวนผู้เข้าร่วมงานทั้งหมด (รวมพนักงานแล้ว)<div class="tn"><b id="total">1</b>คน</div></div>
+    </div>
+
+    <label class="accept" for="accept">
+      <input type="checkbox" id="accept">
+      <span>ข้าพเจ้าได้อ่านและ<b>ยอมรับเงื่อนไขและกฎระเบียบ</b>ทั้งหมด (<button type="button" class="link" id="reread">อ่านอีกครั้ง</button>)</span>
+    </label>
+    <div class="err" id="e-accept"></div>
+
+    <div class="banner" id="banner"></div>
+    <div style="margin-top:16px"><button type="submit" class="btn btn-main" id="submitBtn"><svg class="ic"><use href="#i-check"/></svg>ยืนยันการลงทะเบียน</button></div>
+  </form>
+</div>
+
+  <footer>
+    © Asia Hydro Service &amp; Part Co., Ltd.
+  </footer>
+</div>
+
+<!-- Confirmation modal -->
+<div class="modal hidden" id="okModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="ok-ico"><svg class="ic" style="width:32px;height:32px;stroke-width:3"><use href="#i-check"/></svg></div>
+    <h2>บันทึกข้อมูลสำเร็จ</h2>
+    <div class="note-small" style="text-align:center">NEW YEAR PARTY 2027 · Sweet Dreams</div>
+    <table class="sum" id="sumTable"></table>
+    <div class="shot"><svg class="ic"><use href="#i-camera"/></svg> กรุณาแคปหน้าจอนี้เก็บไว้เป็นหลักฐาน</div>
+    <button class="btn btn-main" id="okClose">ปิด</button>
+  </div>
+</div>
+
+<script>
+/* ================= ตั้งค่า ================= */
+const APPS_SCRIPT_URL = '';   // ← วาง URL Web App (ลงท้าย /exec) ที่นี่
+const MAX_RETRY = 6;          // จำนวนครั้งสูงสุดที่ส่งซ้ำอัตโนมัติ
+const REQUEST_TIMEOUT_MS = 30000;
+const MAX_FAMILY = 10;
+/* ========================================== */
+
+const $ = id => document.getElementById(id);
+const REL = { family: ['สามี','ภรรยา','บุตร'], single: ['บิดา','มารดา'] };
+const SPOUSE = ['สามี','ภรรยา'];
+
+/* ดาว */
+(function(){const s=$('sky');for(let i=0;i<46;i++){const d=document.createElement('i');d.className='star';
+  const z=Math.random()*3+1;d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;animation-delay:${Math.random()*3}s`;s.appendChild(d);}})();
+
+let members = [];     // [{nameEl, relEl, root}]
+let requestId = null, lastSig = null, sending = false;
+
+const attendVal = () => (document.querySelector('input[name=attend]:checked')||{}).value || '';
+const modeVal = () => (document.querySelector('input[name=mode]:checked')||{}).value || '';
+
+function updateTotal(){ $('total').textContent = 1 + members.length; }
+
+function maxMembers(){ return modeVal()==='single' ? 2 : MAX_FAMILY; }
+
+function refreshOptions(){
+  const mode = modeVal();
+  const chosen = members.map(m=>m.relEl.value).filter(Boolean);
+  const hasSpouse = chosen.some(r=>SPOUSE.includes(r));
+  members.forEach(m=>{
+    [...m.relEl.options].forEach(o=>{
+      if(!o.value) return;
+      let dis = false;
+      if(mode==='family' && SPOUSE.includes(o.value)) dis = hasSpouse && !SPOUSE.includes(m.relEl.value);
+      if(mode==='single') dis = chosen.includes(o.value) && m.relEl.value!==o.value;
+      o.disabled = dis;
+    });
+  });
+  const full = members.length >= maxMembers();
+  $('addBtn').disabled = full;
+  $('memHint').textContent = mode==='single'
+    ? 'โสด: เพิ่มได้เฉพาะ บิดา / มารดา (อย่างละไม่เกิน 1 คน)'
+    : 'ครอบครัว: เพิ่มได้เฉพาะ สามี หรือ ภรรยา (รวมไม่เกิน 1 คน) และ บุตร';
+  members.forEach((m,i)=>m.root.querySelector('.idx').textContent = 'ผู้ติดตามคนที่ '+(i+1));
+  updateTotal();
+}
+
+function addMember(){
+  if(members.length >= maxMembers()) return;
+  const root = document.createElement('div'); root.className='member';
+  root.innerHTML = `<div class="head"><span class="idx"></span><button type="button" class="btn btn-del">ลบ</button></div>
+    <div class="row"><input type="text" class="m-name" maxlength="100" placeholder="ชื่อ - นามสกุล"><select class="m-rel"></select></div>
+    <div class="err m-err"></div>`;
+  const rel = root.querySelector('.m-rel');
+  rel.add(new Option('เลือกความสัมพันธ์',''));
+  REL[modeVal()].forEach(r=>rel.add(new Option(r,r)));
+  const m = {root, nameEl:root.querySelector('.m-name'), relEl:rel, errEl:root.querySelector('.m-err')};
+  rel.addEventListener('change',()=>{rel.classList.remove('invalid');refreshOptions();});
+  m.nameEl.addEventListener('input',()=>m.nameEl.classList.remove('invalid'));
+  root.querySelector('.btn-del').addEventListener('click',()=>{
+    members = members.filter(x=>x!==m); root.remove(); refreshOptions();
+  });
+  members.push(m); $('members').appendChild(root); refreshOptions();
+  m.nameEl.focus({preventScroll:false});
+}
+
+function clearMembers(){ members=[]; $('members').innerHTML=''; }
+
+function onAttend(){
+  const v = attendVal();
+  $('noBox').classList.toggle('hidden', v!=='no');
+  $('yesBox').classList.toggle('hidden', v!=='yes');
+  setErr('attend','');
+}
+function onMode(){
+  clearMembers();
+  $('memBox').classList.toggle('hidden', !modeVal());
+  $('memTitle').textContent = modeVal()==='single' ? 'บิดา / มารดา ที่จะมาร่วมงาน (ถ้ามี)' : 'ครอบครัวที่จะมาร่วมงาน (ถ้ามี)';
+  setErr('mode',''); refreshOptions();
+}
+document.querySelectorAll('input[name=attend]').forEach(r=>r.addEventListener('change',onAttend));
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',onMode));
+$('addBtn').addEventListener('click',addMember);
+['empId','name','dept','note'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('invalid');setErr(id,'');}));
+$('accept').addEventListener('change',()=>setErr('accept',''));
+
+function setErr(id,msg){ const e=$('e-'+id); if(!e) return; e.textContent=msg; e.classList.toggle('show',!!msg); }
+function banner(msg,kind){ const b=$('banner'); b.textContent=msg||''; b.className='banner'+(msg?' show '+kind:''); }
+
+/* ---------- validate ---------- */
+function validate(){
+  let first = null; const bad = (el,id,msg)=>{ if(el) el.classList.add('invalid'); setErr(id,msg); if(!first) first = el||$('e-'+id); };
+  ['empId','name','dept'].forEach(id=>{ $(id).classList.remove('invalid'); setErr(id,''); });
+  if(!$('empId').value.trim()) bad($('empId'),'empId','กรุณากรอกรหัสพนักงาน');
+  if(!$('name').value.trim()) bad($('name'),'name','กรุณากรอกชื่อ - นามสกุล');
+  if(!$('dept').value.trim()) bad($('dept'),'dept','กรุณาระบุแผนก / ฝ่าย');
+  const a = attendVal();
+  if(!a) bad(null,'attend','กรุณาเลือกความประสงค์เข้าร่วมงาน');
+  if(a==='no' && !$('note').value.trim()) bad($('note'),'note','กรุณากรอกหมายเหตุ');
+  if(a==='yes'){
+    if(!modeVal()) bad(null,'mode','กรุณาเลือกสถานะของพนักงาน');
+    members.forEach(m=>{
+      const n=!m.nameEl.value.trim(), r=!m.relEl.value;
+      m.nameEl.classList.toggle('invalid',n); m.relEl.classList.toggle('invalid',r);
+      m.errEl.textContent = (n||r) ? 'กรุณาระบุ'+(n?'ชื่อ-นามสกุล':'')+(n&&r?' และ ':'')+(r?'ความสัมพันธ์':'') : '';
+      m.errEl.classList.toggle('show',n||r);
+      if(n||r) bad(n?m.nameEl:m.relEl,'members','');
+    });
+  }
+  if(!$('accept').checked) bad($('accept'),'accept','กรุณาติ๊กยอมรับเงื่อนไขและกฎระเบียบ');
+  if(first){ (first.scrollIntoView ? first : $('form')).scrollIntoView({behavior:'smooth',block:'center'}); }
+  return !first;
+}
+
+function buildPayload(){
+  const a = attendVal();
+  const p = { empId:$('empId').value.trim(), name:$('name').value.trim(), dept:$('dept').value.trim(),
+    attend:a, accepted:$('accept').checked };
+  if(a==='no') p.note = $('note').value.trim();
+  else { p.mode = modeVal(); p.members = members.map(m=>({name:m.nameEl.value.trim(), relation:m.relEl.value})); }
+  return p;
+}
+function uuid(){
+  if(crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);});
+}
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+/* ---------- ส่งข้อมูล: Retry + Jitter ---------- */
+async function postOnce(payload){
+  const ctl = new AbortController(); const t = setTimeout(()=>ctl.abort(), REQUEST_TIMEOUT_MS);
+  try{
+    // text/plain = simple request ไม่ต้องทำ CORS preflight (Apps Script ไม่รองรับ OPTIONS)
+    const res = await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal,redirect:'follow'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return await res.json();
+  } finally { clearTimeout(t); }
+}
+async function sendWithRetry(payload){
+  await sleep(Math.random()*1500);                       // กระจายคำขอตอนคนกดพร้อมกัน
+  let lastMsg = '';
+  for(let i=0;i<=MAX_RETRY;i++){
+    try{
+      const r = await postOnce(payload);
+      if(r && (r.status==='ok' || r.status==='duplicate')) return r;
+      if(r && r.status==='error' && r.code!=='server') return r;   // ข้อมูลไม่ถูกต้อง: ไม่ต้องลองใหม่
+      lastMsg = (r && r.message) || 'เซิร์ฟเวอร์ไม่ว่าง';
+    }catch(e){ lastMsg = 'เชื่อมต่อไม่สำเร็จ'; }
+    if(i===MAX_RETRY) break;
+    const wait = Math.min(15000, 1000*Math.pow(2,i)) * (0.5+Math.random());   // exponential backoff + jitter
+    banner(`ระบบมีผู้ใช้งานจำนวนมาก กำลังลองส่งอีกครั้ง (${i+1}/${MAX_RETRY})… กรุณาอย่าปิดหน้านี้`,'info');
+    await sleep(wait);
+  }
+  return {status:'failed', message:lastMsg};
+}
+
+$('form').addEventListener('submit', async ev=>{
+  ev.preventDefault();
+  if(sending) return;
+  banner('');
+  if(!validate()) return;
+  if(!APPS_SCRIPT_URL){ banner('ยังไม่ได้ตั้งค่า APPS_SCRIPT_URL ใน index.html','bad'); return; }
+  const payload = buildPayload();
+  const sig = JSON.stringify(payload);
+  if(!requestId || sig!==lastSig){ requestId = uuid(); lastSig = sig; }   // ข้อมูลเดิม = Request ID เดิม (กันบันทึกซ้ำ)
+  payload.requestId = requestId;
+  sending = true; const btn=$('submitBtn'); btn.disabled=true; btn.textContent='กำลังบันทึก…';
+  banner('กำลังส่งข้อมูล…','info');
+  const r = await sendWithRetry(payload);
+  sending=false; btn.disabled=false; btn.innerHTML='<svg class="ic"><use href="#i-check"/></svg>ยืนยันการลงทะเบียน';
+  if(r.status==='ok'){ banner(''); showSummary(payload, r); }
+  else if(r.status==='duplicate'){
+    banner('','');
+    $('empId').classList.add('invalid'); setErr('empId','รหัสพนักงานนี้ลงทะเบียนไว้แล้ว'+(r.timestamp?' (เมื่อ '+r.timestamp+')':'')+' หากต้องการแก้ไขข้อมูลโปรดติดต่อผู้ดูแล');
+    $('empId').scrollIntoView({behavior:'smooth',block:'center'});
+  } else {
+    banner((r.message||'ส่งข้อมูลไม่สำเร็จ')+' — ข้อมูลที่กรอกยังอยู่ครบ กรุณากดยืนยันอีกครั้ง','bad');
+  }
+});
+
+/* ---------- Popup สรุป ---------- */
+function row(k,v){ const tr=document.createElement('tr'); const a=document.createElement('td'),b=document.createElement('td'); a.textContent=k; b.textContent=v; b.style.whiteSpace='pre-line'; tr.append(a,b); return tr; }
+function showSummary(p,r){
+  const t=$('sumTable'); t.innerHTML='';
+  t.append(row('เลขอ้างอิง', p.requestId.slice(0,8).toUpperCase()), row('บันทึกเมื่อ', r.timestamp||''),
+    row('รหัสพนักงาน', p.empId), row('ชื่อ - นามสกุล', p.name), row('แผนก / ฝ่าย', p.dept),
+    row('ความประสงค์', p.attend==='yes'?'ประสงค์เข้าร่วมงาน':'ไม่ประสงค์เข้าร่วม'));
+  if(p.attend==='no') t.append(row('หมายเหตุ', p.note));
+  else {
+    t.append(row('สถานะ', p.mode==='single'?'โสด':'สมรส / มีบุตร'));
+    t.append(row('ผู้ติดตาม', p.members.length ? p.members.map((m,i)=>`${i+1}. ${m.name} (${m.relation})`).join('\n') : '— ไม่มี —'));
+    t.append(row('ผู้เข้าร่วมทั้งหมด', (1+p.members.length)+' คน (รวมพนักงาน)'));
+  }
+  $('okModal').classList.remove('hidden'); $('okModal').querySelector('.box').scrollTop=0;
+}
+$('okClose').addEventListener('click',()=>{
+  $('okModal').classList.add('hidden');
+  $('form').reset(); clearMembers(); requestId=null; lastSig=null; banner('');
+  $('noBox').classList.add('hidden'); $('yesBox').classList.add('hidden'); $('memBox').classList.add('hidden');
+  document.querySelectorAll('.invalid').forEach(e=>e.classList.remove('invalid'));
+  updateTotal(); window.scrollTo({top:0,behavior:'smooth'});
+});
+
+function show(page){
+  $('pgInfo').classList.toggle('hidden',page==='form'); $('pgForm').classList.toggle('hidden',page!=='form');
+  window.scrollTo(0,0);
+}
+function route(){ show(location.hash==='#register'?'form':'info'); }
+function toInfo(){ try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} show('info'); }
+$('goForm').addEventListener('click',()=>{ try{location.hash='register';}catch(e){} show('form'); });
+$('goInfo').addEventListener('click',toInfo);
+$('reread').addEventListener('click',toInfo);
+window.addEventListener('hashchange',route);
+route();
+updateTotal();
+</script>
+</body>
+</html>
