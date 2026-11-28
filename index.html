@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2063">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>NEW YEAR PARTY 2027 – Sweet Dreams | ลงทะเบียน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1b1340; --muted:#4f4478; --card:#ffffff;
@@ -14,8 +17,10 @@
   --ok:#2e9e6b; --err:#d6336c; --line:#e3d9ff;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{font-size:17px;margin:0;font-family:'Prompt',system-ui,sans-serif;color:var(--ink);line-height:1.6;min-height:100vh;
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button,label,select,input{touch-action:manipulation}
+body{overflow-wrap:anywhere;min-height:100dvh}
+body{font-size:17px;margin:0;font-family:'Kanit',system-ui,sans-serif;color:var(--ink);line-height:1.6;min-height:100vh;
   background:linear-gradient(180deg,#2b2063 0,#5a46b5 210px,#b79cf0 420px,#f6c9ea 760px,#ffe6f3 100%) fixed;}
 .sky{position:absolute;inset:0 0 auto 0;height:520px;overflow:hidden;pointer-events:none}
 .star{position:absolute;background:#fff;border-radius:50%;opacity:.8;animation:tw 3s ease-in-out infinite}
@@ -25,12 +30,12 @@ body{font-size:17px;margin:0;font-family:'Prompt',system-ui,sans-serif;color:var
 .wrap{position:relative;max-width:640px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-inset-bottom))}
 header{text-align:center;color:#fff;padding:34px 8px 22px}
 header .tag{letter-spacing:.3em;font-size:.8rem;opacity:.9}
-header h1{margin:6px 0 2px;font-size:2rem;line-height:1.15;font-weight:700;text-shadow:0 2px 18px rgba(255,143,199,.7)}
+header h1{margin:6px 0 2px;font-size:2.1rem;line-height:1.15;font-weight:700;text-shadow:0 2px 18px rgba(255,143,199,.7)}
 header h2{margin:0;font-weight:500;font-size:1.15rem;color:#ffd6ef}
 header p{margin:12px 0 0;font-size:.95rem}
 .card{background:var(--card);border:1px solid #fff;
   border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(75,60,160,.18)}
-.card h3{margin:0 0 12px;font-size:1.15rem;color:#2b1d6b;display:flex;gap:8px;align-items:center}
+.card h3{margin:0 0 12px;font-size:1.25rem;color:#2b1d6b;display:flex;gap:8px;align-items:center}
 .card ul{margin:6px 0 0;padding-left:20px}
 .card li{margin:7px 0;line-height:1.7}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
@@ -42,9 +47,9 @@ header p{margin:12px 0 0;font-size:.95rem}
 .warn{background:#fff5f9;border-color:#ffc2dc}
 .warn h3{color:var(--err)}
 .note-small{font-size:.92rem;color:var(--muted)}
-label.lbl{display:block;font-weight:600;color:#2b1d6b;margin:18px 0 6px}
+label.lbl{display:block;font-weight:600;font-size:1.05rem;color:#2b1d6b;margin:20px 0 7px}
 .req{color:var(--err)}
-input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;
+input[type=text],select,textarea{width:100%;font:inherit;font-size:18px;padding:13px 14px;min-height:52px;border-radius:12px;
   border:1.5px solid #b3a6e6;background:#fff;color:var(--ink);outline:none;transition:.15s}
 ::placeholder{color:#8a80b0;opacity:1}
 input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(155,123,255,.22)}
@@ -61,27 +66,27 @@ input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 
 .back{background:none;border:0;color:#fff;font:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:4px 0;margin-bottom:6px}
 .link{background:none;border:0;color:var(--indigo);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 .btn .ic{margin-right:6px}
-.err{color:var(--err);font-size:.83rem;margin-top:3px;display:none}
+.err{color:var(--err);font-size:.92rem;margin-top:3px;display:none}
 .err.show{display:block}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
-.opt span{display:block;text-align:center;padding:13px 6px;font-size:.95rem;white-space:nowrap;border-radius:14px;border:1.5px solid #b3a6e6;background:#fff;font-weight:500;transition:.15s}
+.opt span{min-height:48px;display:block;text-align:center;padding:14px 6px;font-size:1rem;white-space:nowrap;border-radius:14px;border:1.5px solid #b3a6e6;background:#fff;font-weight:500;transition:.15s}
 .opt input:checked+span{background:#3d2f99;color:#fff;border-color:#3d2f99;box-shadow:0 6px 16px rgba(61,47,153,.35)}
 .opt input:focus-visible+span{outline:3px solid rgba(155,123,255,.5)}
 .hidden{display:none!important}
 .member{background:#faf7ff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;position:relative}
 .member .row{display:grid;grid-template-columns:1fr;gap:8px}
-.member .head{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.9rem;color:var(--indigo);margin-bottom:6px}
-.btn{font:inherit;font-weight:600;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;transition:.15s}
+.member .head{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1rem;color:var(--indigo);margin-bottom:6px}
+.btn{min-height:48px;font:inherit;font-weight:600;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;transition:.15s}
 .btn:active{transform:scale(.98)}
 .btn-add{width:100%;background:#fff;border:2px dashed var(--purple);color:var(--indigo)}
 .btn-add:disabled{opacity:.45;cursor:not-allowed}
-.btn-del{background:#ffe3ee;color:var(--err);padding:5px 12px;font-size:.85rem;border-radius:10px}
-.btn-main{width:100%;font-size:1.1rem;padding:15px;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--purple) 50%,var(--pink));box-shadow:0 10px 24px rgba(120,90,220,.4)}
+.btn-del{background:#ffe3ee;color:var(--err);padding:8px 16px;min-height:40px;font-size:.9rem;border-radius:10px}
+.btn-main{width:100%;font-size:1.2rem;padding:15px;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--purple) 50%,var(--pink));box-shadow:0 10px 24px rgba(120,90,220,.4)}
 .btn-main:disabled{opacity:.6;cursor:wait}
 .total{margin-top:14px;padding:14px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#ece4ff,#ffe3f3);font-weight:500}
-.total .tn{margin-top:2px;font-size:1.1rem}.total b{font-size:2.2rem;color:#3d2f99;line-height:1.2;margin-right:6px}
+.total .tn{margin-top:2px;font-size:1.1rem}.total b{font-size:2.4rem;color:#3d2f99;line-height:1.2;margin-right:6px}
 .accept{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px;border-radius:14px;background:#fff;border:1.5px solid var(--line)}
 .accept input{width:22px;height:22px;margin-top:3px;accent-color:var(--purple);flex:none}
 .banner{margin-top:12px;padding:12px;border-radius:12px;font-size:.92rem;display:none}
@@ -92,7 +97,7 @@ footer{text-align:center;margin-top:22px;font-size:.9rem;color:#3a2d6b;font-weig
 footer button{background:none;border:0;color:var(--indigo);text-decoration:underline;cursor:pointer;font:inherit}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(36,27,90,.65);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
-.modal .box{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease}
+.modal .box{background:#fff;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @media(min-width:600px){.modal{align-items:center;padding:16px}.modal .box{border-radius:24px}.member .row{grid-template-columns:1fr 170px}}
 .ok-ico{width:60px;height:60px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,#59d6a0,var(--ok));color:#fff;font-size:34px;display:grid;place-items:center}
@@ -101,7 +106,17 @@ footer button{background:none;border:0;color:var(--indigo);text-decoration:under
 .sum td{padding:7px 4px;border-bottom:1px solid #eee;vertical-align:top}
 .sum td:first-child{color:var(--muted);width:38%}
 .shot{background:#fff7d6;border-radius:12px;padding:10px;font-size:.88rem;text-align:center;margin:10px 0}
+@media(max-width:360px){body{font-size:16px}header h1{font-size:1.7rem}input[type=text],select,textarea{font-size:17px}.wrap{padding-left:10px;padding-right:10px}.card{padding:14px}.opt span{font-size:.88rem;padding:13px 4px}.chip{padding:5px 12px}}
+@media(max-height:480px) and (orientation:landscape){.modal{align-items:flex-start}.modal .box{max-height:100dvh;border-radius:0 0 20px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 pre.code{background:#1e1b3a;color:#e7e2ff;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;overflow:auto;max-height:50vh;white-space:pre;tab-size:2}
+.busy{position:fixed;inset:0;z-index:80;background:rgba(36,27,90,.8);display:flex;align-items:center;justify-content:center;padding:20px}
+.busy .bx{background:#fff;border-radius:22px;padding:26px 22px;max-width:360px;width:100%;text-align:center}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid #e3d9ff;border-top-color:#3d2f99;margin:0 auto 14px;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:6px;border-radius:6px;background:#e3d9ff;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:40%;background:#3d2f99;border-radius:6px;animation:bar 1.4s ease-in-out infinite}
+@keyframes bar{0%{margin-left:-40%}100%{margin-left:100%}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:999px;z-index:99;font-size:.9rem}
 </style>
 </head>
@@ -167,15 +182,15 @@ pre.code{background:#1e1b3a;color:#e7e2ff;padding:12px;border-radius:12px;font-s
     <h3><svg class="ic"><use href="#i-edit"/></svg> แบบฟอร์มลงทะเบียน</h3>
 
     <label class="lbl" for="empId">รหัสพนักงาน <span class="req">*</span></label>
-    <input type="text" id="empId" inputmode="text" maxlength="30" placeholder="เช่น AH001">
+    <input type="text" id="empId" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="30" placeholder="เช่น AH001">
     <div class="err" id="e-empId"></div>
 
     <label class="lbl" for="name">ชื่อ - นามสกุล พนักงาน <span class="req">*</span></label>
-    <input type="text" id="name" maxlength="100" placeholder="ชื่อ นามสกุล">
+    <input type="text" id="name" autocomplete="off" enterkeyhint="next" maxlength="100" placeholder="ชื่อ นามสกุล">
     <div class="err" id="e-name"></div>
 
     <label class="lbl" for="dept">แผนก / ฝ่าย <span class="req">*</span></label>
-    <input type="text" id="dept" maxlength="100" placeholder="พิมพ์ระบุแผนก / ฝ่าย">
+    <input type="text" id="dept" enterkeyhint="done" maxlength="100" placeholder="พิมพ์ระบุแผนก / ฝ่าย">
     <div class="err" id="e-dept"></div>
 
     <label class="lbl">ความประสงค์เข้าร่วมงาน <span class="req">*</span></label>
@@ -226,6 +241,8 @@ pre.code{background:#1e1b3a;color:#e7e2ff;padding:12px;border-radius:12px;font-s
   </footer>
 </div>
 
+<div class="busy hidden" id="busy" role="alertdialog" aria-live="polite"><div class="bx"><div class="spin"></div><b style="font-size:1.1rem" id="busyTitle">กำลังบันทึกข้อมูล…</b><div class="bar"><i></i></div><div class="note-small" id="busyMsg">ระบบกำลังประมวลผล อาจใช้เวลา 10–30 วินาที<br><b>กรุณาอย่าปิดหน้านี้หรือกดซ้ำ</b></div><div class="note-small" style="margin-top:8px">ผ่านไป <span id="busyTime">0</span> วินาที</div></div></div>
+
 <!-- Confirmation modal -->
 <div class="modal hidden" id="okModal" role="dialog" aria-modal="true">
   <div class="box">
@@ -240,8 +257,8 @@ pre.code{background:#1e1b3a;color:#e7e2ff;padding:12px;border-radius:12px;font-s
 
 <script>
 /* ================= ตั้งค่า ================= */
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxsNgpx85rp8yLBwEzYzSBeoVxvl6Vo4HCJod_8q-oynUJFYnM2DJGE3d_JPVXrOK3Z/exec';   // ← วาง URL Web App (ลงท้าย /exec) ที่นี่
-const MAX_RETRY = 6;          // จำนวนครั้งสูงสุดที่ส่งซ้ำอัตโนมัติ
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2VD0TvUi6BnvS_C4OX_c3untM9ogJYTm_eBzNcrmgdnAv5B0JYlIrRxlCLd6p5CEJ/exec';   // ← วาง URL Web App (ลงท้าย /exec) ที่นี่
+const MAX_RETRY = 10;          // จำนวนครั้งสูงสุดที่ส่งซ้ำอัตโนมัติ
 const REQUEST_TIMEOUT_MS = 30000;
 const MAX_FAMILY = 10;
 /* ========================================== */
@@ -260,6 +277,7 @@ let requestId = null, lastSig = null, sending = false;
 const attendVal = () => (document.querySelector('input[name=attend]:checked')||{}).value || '';
 const modeVal = () => (document.querySelector('input[name=mode]:checked')||{}).value || '';
 
+document.addEventListener('focusin',e=>{ if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && matchMedia('(max-width:700px)').matches) setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300); });
 function updateTotal(){ $('total').textContent = 1 + members.length; }
 
 function maxMembers(){ return modeVal()==='single' ? 2 : MAX_FAMILY; }
@@ -361,6 +379,10 @@ function buildPayload(){
   else { p.mode = modeVal(); p.members = members.map(m=>({name:m.nameEl.value.trim(), relation:m.relEl.value})); }
   return p;
 }
+let busyTimer=null;
+function busyOn(){ const t0=Date.now(); $('busyTime').textContent=0; $('busy').classList.remove('hidden'); busyTimer=setInterval(()=>{$('busyTime').textContent=Math.round((Date.now()-t0)/1000);},500); }
+function busyOff(){ clearInterval(busyTimer); $('busy').classList.add('hidden'); }
+function busyNote(h){ $('busyMsg').innerHTML=h; }
 function uuid(){
   if(crypto.randomUUID) return crypto.randomUUID();
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);});
@@ -378,7 +400,7 @@ async function postOnce(payload){
   } finally { clearTimeout(t); }
 }
 async function sendWithRetry(payload){
-  await sleep(Math.random()*1500);                       // กระจายคำขอตอนคนกดพร้อมกัน
+  await sleep(Math.random()*500);                       // กระจายคำขอตอนคนกดพร้อมกัน
   let lastMsg = '';
   for(let i=0;i<=MAX_RETRY;i++){
     try{
@@ -388,8 +410,8 @@ async function sendWithRetry(payload){
       lastMsg = (r && r.message) || 'เซิร์ฟเวอร์ไม่ว่าง';
     }catch(e){ lastMsg = 'เชื่อมต่อไม่สำเร็จ'; }
     if(i===MAX_RETRY) break;
-    const wait = Math.min(15000, 1000*Math.pow(2,i)) * (0.5+Math.random());   // exponential backoff + jitter
-    banner(`ระบบมีผู้ใช้งานจำนวนมาก กำลังลองส่งอีกครั้ง (${i+1}/${MAX_RETRY})… กรุณาอย่าปิดหน้านี้`,'info');
+    const wait = Math.min(20000, 1000*Math.pow(2,i)) * (0.5+Math.random());   // exponential backoff + jitter
+    busyNote(`ระบบมีผู้ใช้งานจำนวนมาก กำลังลองส่งอีกครั้ง (${i+1}/${MAX_RETRY})<br><b>กรุณาอย่าปิดหน้านี้</b>`);
     await sleep(wait);
   }
   return {status:'failed', message:lastMsg};
@@ -406,9 +428,9 @@ $('form').addEventListener('submit', async ev=>{
   if(!requestId || sig!==lastSig){ requestId = uuid(); lastSig = sig; }   // ข้อมูลเดิม = Request ID เดิม (กันบันทึกซ้ำ)
   payload.requestId = requestId;
   sending = true; const btn=$('submitBtn'); btn.disabled=true; btn.textContent='กำลังบันทึก…';
-  banner('กำลังส่งข้อมูล…','info');
+  busyNote('ระบบกำลังประมวลผล อาจใช้เวลา 10–30 วินาที<br><b>กรุณาอย่าปิดหน้านี้หรือกดซ้ำ</b>'); busyOn();
   const r = await sendWithRetry(payload);
-  sending=false; btn.disabled=false; btn.innerHTML='<svg class="ic"><use href="#i-check"/></svg>ยืนยันการลงทะเบียน';
+  busyOff(); sending=false; btn.disabled=false; btn.innerHTML='<svg class="ic"><use href="#i-check"/></svg>ยืนยันการลงทะเบียน';
   if(r.status==='ok'){ banner(''); showSummary(payload, r); }
   else if(r.status==='duplicate'){
     banner('','');
