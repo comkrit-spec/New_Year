@@ -105,6 +105,9 @@ footer button{background:none;border:0;color:var(--indigo);text-decoration:under
 .sum{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
 .sum td{padding:7px 4px;border-bottom:1px solid #eee;vertical-align:top}
 .sum td:first-child{color:var(--muted);width:38%}
+.warn-ico{width:60px;height:60px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,#ffc96b,#f08c00);color:#fff;display:grid;place-items:center}
+.dup-msg{text-align:center;margin:8px 0 4px}
+.btn-ghost{width:100%;background:#f4efff;color:var(--indigo);margin-top:10px}
 .shot{background:#fff7d6;border-radius:12px;padding:10px;font-size:.88rem;text-align:center;margin:10px 0}
 @media(max-width:360px){body{font-size:16px}header h1{font-size:1.7rem}input[type=text],select,textarea{font-size:17px}.wrap{padding-left:10px;padding-right:10px}.card{padding:14px}.opt span{font-size:.88rem;padding:13px 4px}.chip{padding:5px 12px}}
 @media(max-height:480px) and (orientation:landscape){.modal{align-items:flex-start}.modal .box{max-height:100dvh;border-radius:0 0 20px 20px}}
@@ -247,7 +250,7 @@ pre.code{background:#1e1b3a;color:#e7e2ff;padding:12px;border-radius:12px;font-s
 <div class="modal hidden" id="okModal" role="dialog" aria-modal="true">
   <div class="box">
     <div class="ok-ico"><svg class="ic" style="width:32px;height:32px;stroke-width:3"><use href="#i-check"/></svg></div>
-    <h2>บันทึกข้อมูลสำเร็จ</h2>
+    <h2 id="okTitle">บันทึกข้อมูลสำเร็จ</h2>
     <div class="note-small" style="text-align:center">NEW YEAR PARTY 2027 · Sweet Dreams</div>
     <table class="sum" id="sumTable"></table>
     <div class="shot"><svg class="ic"><use href="#i-camera"/></svg> กรุณาแคปหน้าจอนี้เก็บไว้เป็นหลักฐาน</div>
@@ -255,9 +258,21 @@ pre.code{background:#1e1b3a;color:#e7e2ff;padding:12px;border-radius:12px;font-s
   </div>
 </div>
 
+<!-- ยืนยันบันทึกซ้ำ -->
+<div class="modal hidden" id="dupModal" role="alertdialog" aria-modal="true" aria-labelledby="dupTitle">
+  <div class="box">
+    <div class="warn-ico"><svg class="ic" style="width:30px;height:30px;stroke-width:2.6"><use href="#i-alert"/></svg></div>
+    <h2 id="dupTitle">คุณได้บันทึกไปแล้ว</h2>
+    <p class="dup-msg" id="dupMsg"></p>
+    <p class="note-small" style="text-align:center">หากบันทึกอีกครั้ง ข้อมูลใหม่จะ<b>แทนที่ข้อมูลเดิมทั้งหมด</b> (รวมรายชื่อผู้ติดตาม)</p>
+    <button type="button" class="btn btn-main" id="dupYes" style="margin-top:12px">บันทึกอีกครั้ง</button>
+    <button type="button" class="btn btn-ghost" id="dupNo">ยกเลิก</button>
+  </div>
+</div>
+
 <script>
 /* ================= ตั้งค่า ================= */
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzISR1qGwa6rOqka0fndNAf3Bf58o6iCWq8bFPW6W42UBArTePsEEM7q6yXz4NWrSC0/exec';   // ← วาง URL Web App (ลงท้าย /exec) ที่นี่
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz2hscK8K60kTGYtSt9uZgHIfywfI6gbG117RkG5p3XdaPEbDpm6rcYr9Vp3lsmOHIu/exec';   // ← วาง URL Web App (ลงท้าย /exec) ที่นี่
 const MAX_RETRY = 10;          // จำนวนครั้งสูงสุดที่ส่งซ้ำอัตโนมัติ
 const REQUEST_TIMEOUT_MS = 30000;
 const MAX_FAMILY = 10;
@@ -417,6 +432,24 @@ async function sendWithRetry(payload){
   return {status:'failed', message:lastMsg};
 }
 
+let pendingPayload = null;   // ข้อมูลที่รอผู้ใช้ยืนยันบันทึกซ้ำ
+
+async function submitPayload(payload){
+  sending = true; const btn=$('submitBtn'); btn.disabled=true; btn.textContent='กำลังบันทึก…';
+  busyNote('ระบบกำลังประมวลผล อาจใช้เวลา 10–30 วินาที<br><b>กรุณาอย่าปิดหน้านี้หรือกดซ้ำ</b>'); busyOn();
+  const r = await sendWithRetry(payload);
+  busyOff(); sending=false; btn.disabled=false; btn.innerHTML='<svg class="ic"><use href="#i-check"/></svg>ยืนยันการลงทะเบียน';
+  if(r.status==='ok'){ banner(''); showSummary(payload, r); }
+  else if(r.status==='duplicate'){
+    // เคยลงทะเบียนแล้ว: ถามก่อนว่าจะบันทึกทับหรือไม่
+    banner(''); pendingPayload = payload;
+    $('dupMsg').textContent = 'รหัสพนักงาน '+payload.empId+' ได้ลงทะเบียนไว้แล้ว'+(r.timestamp?' เมื่อ '+r.timestamp:'')+' ต้องการบันทึกอีกครั้งหรือไม่?';
+    $('dupModal').classList.remove('hidden'); $('dupYes').focus();
+  } else {
+    banner((r.message||'ส่งข้อมูลไม่สำเร็จ')+' — ข้อมูลที่กรอกยังอยู่ครบ กรุณากดยืนยันอีกครั้ง','bad');
+  }
+}
+
 $('form').addEventListener('submit', async ev=>{
   ev.preventDefault();
   if(sending) return;
@@ -427,25 +460,29 @@ $('form').addEventListener('submit', async ev=>{
   const sig = JSON.stringify(payload);
   if(!requestId || sig!==lastSig){ requestId = uuid(); lastSig = sig; }   // ข้อมูลเดิม = Request ID เดิม (กันบันทึกซ้ำ)
   payload.requestId = requestId;
-  sending = true; const btn=$('submitBtn'); btn.disabled=true; btn.textContent='กำลังบันทึก…';
-  busyNote('ระบบกำลังประมวลผล อาจใช้เวลา 10–30 วินาที<br><b>กรุณาอย่าปิดหน้านี้หรือกดซ้ำ</b>'); busyOn();
-  const r = await sendWithRetry(payload);
-  busyOff(); sending=false; btn.disabled=false; btn.innerHTML='<svg class="ic"><use href="#i-check"/></svg>ยืนยันการลงทะเบียน';
-  if(r.status==='ok'){ banner(''); showSummary(payload, r); }
-  else if(r.status==='duplicate'){
-    banner('','');
-    $('empId').classList.add('invalid'); setErr('empId','รหัสพนักงานนี้ลงทะเบียนไว้แล้ว'+(r.timestamp?' (เมื่อ '+r.timestamp+')':'')+' หากต้องการแก้ไขข้อมูลโปรดติดต่อผู้ดูแล');
-    $('empId').scrollIntoView({behavior:'smooth',block:'center'});
-  } else {
-    banner((r.message||'ส่งข้อมูลไม่สำเร็จ')+' — ข้อมูลที่กรอกยังอยู่ครบ กรุณากดยืนยันอีกครั้ง','bad');
-  }
+  submitPayload(payload);
+});
+
+$('dupYes').addEventListener('click',()=>{
+  $('dupModal').classList.add('hidden');
+  if(!pendingPayload || sending) return;
+  const p = pendingPayload; pendingPayload = null;
+  p.overwrite = true;           // ยืนยันแล้ว: ให้เซิร์ฟเวอร์เขียนทับข้อมูลเดิม (Request ID เดิม จึงกันบันทึกซ้ำตอน retry ได้)
+  submitPayload(p);
+});
+$('dupNo').addEventListener('click',()=>{
+  $('dupModal').classList.add('hidden'); pendingPayload = null;
+  banner('ยังไม่ได้บันทึกข้อมูลใหม่ ข้อมูลเดิมที่ลงทะเบียนไว้ยังอยู่ตามเดิม','info');
 });
 
 /* ---------- Popup สรุป ---------- */
 function row(k,v){ const tr=document.createElement('tr'); const a=document.createElement('td'),b=document.createElement('td'); a.textContent=k; b.textContent=v; b.style.whiteSpace='pre-line'; tr.append(a,b); return tr; }
 function showSummary(p,r){
   const t=$('sumTable'); t.innerHTML='';
-  t.append(row('เลขอ้างอิง', p.requestId.slice(0,8).toUpperCase()), row('บันทึกเมื่อ', r.timestamp||''),
+  $('okTitle').textContent = r.updated ? 'บันทึกข้อมูลใหม่สำเร็จ' : 'บันทึกข้อมูลสำเร็จ';
+  t.append(row('เลขอ้างอิง', p.requestId.slice(0,8).toUpperCase()), row('บันทึกเมื่อ', r.timestamp||''));
+  if(r.updated) t.append(row('การบันทึก', 'แทนที่ข้อมูลเดิม'+(r.previousTimestamp?' (บันทึกเมื่อ '+r.previousTimestamp+')':'')));
+  t.append(
     row('รหัสพนักงาน', p.empId), row('ชื่อ - นามสกุล', p.name), row('แผนก / ฝ่าย', p.dept),
     row('ความประสงค์', p.attend==='yes'?'ประสงค์เข้าร่วมงาน':'ไม่ประสงค์เข้าร่วม'));
   if(p.attend==='no') t.append(row('หมายเหตุ', p.note));
